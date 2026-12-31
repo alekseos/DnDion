@@ -1,0 +1,34 @@
+{
+  "name": "dndion",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "demo": "vite demo --base /DnDion/",
+    "site": "vite build demo --base /DnDion/ --outDir ../docs --emptyOutDir",
+    "test": "npm run build && node --test tests/*.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
