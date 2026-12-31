@@ -64,6 +64,26 @@ test("drag, leave, drop, cancel, keyboard and touch", async (t) => {
         type,
         touchPoints: pos ? [{ x: pos[0], y: pos[1] }] : [],
       });
+    const pen = (type, [x, y], buttons) =>
+      client.send("Input.dispatchMouseEvent", {
+        type,
+        x,
+        y,
+        pointerType: "pen",
+        button: "left",
+        buttons,
+      });
+    await pen("mousePressed", a, 1);
+    await pen("mouseMoved", b, 1);
+    await pen("mouseReleased", b, 0);
+    assert.equal(await count(), 3);
+    await page.locator("button").click();
+    await touch("touchStart", a);
+    await page.waitForTimeout(210);
+    await touch("touchMove", b);
+    await touch("touchCancel");
+    assert.equal(await count(), 2);
+    assert.equal(await page.locator(".over").count(), 0);
     await touch("touchStart", a);
     await page.waitForTimeout(210);
     await touch("touchMove", b);

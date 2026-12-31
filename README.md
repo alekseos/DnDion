@@ -9,10 +9,10 @@ A single React 18 hook for dragging with a mouse, pen, touch or keyboard. Your a
 Install a pinned GitHub archive. The repository includes compiled ES modules and declarations. The only peer is React 18.
 
 ```sh
-npm install https://codeload.github.com/alekseos/DnDion/tar.gz/COMMIT_SHA
+npm install https://codeload.github.com/alekseos/DnDion/tar.gz/5aab3e6195c411d040cd01c2469fec13e088629d
 ```
 
-Replace COMMIT_SHA with a full commit ID for the desired version.
+This pins version 0.2.0.
 
 ```jsx
 import { useState } from 'react'
@@ -23,7 +23,7 @@ export function Example() {
   const [message, announce] = useState('Ready')
   const { attributes, listeners, isDragging } = useDraggable({
     id: 'note',
-    onDragStart: () => announce('Picked up'),
+    onDragStart: ({ delta }) => { move(delta); announce('Picked up') },
     onDragMove: ({ delta, overId }) => {
       move(delta)
       announce(overId ?? 'Moving')
