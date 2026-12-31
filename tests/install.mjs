@@ -33,8 +33,10 @@ try {
     `
 import {createElement as h} from 'react'
 import {renderToString} from 'react-dom/server'
-import {DnDCanvas,DnDItem} from 'dndion'
-if(!renderToString(h(DnDCanvas,null,h(DnDItem,{id:'example',rect:{x:1,y:2,width:50,height:50},onChange(){}},'Hello'))).includes('Hello'))throw Error('Render failed')
+import {useDraggable} from 'dndion'
+function Example(){const {attributes,listeners}=useDraggable({id:'demo'});return h('div',{...attributes,...listeners},'Hello')}
+if(!renderToString(h(Example)).includes('Hello'))throw Error('Render failed')
+
 `,
   );
   execFileSync(process.execPath, ["app.mjs"], { cwd, stdio: "inherit" });

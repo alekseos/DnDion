@@ -1,23 +1,33 @@
-import { type CSSProperties, type ReactNode } from "react";
-import { type Rect } from "./geometry.js";
-export type { Rect };
-type Base = {
-    children?: ReactNode;
-    className?: string;
-    style?: CSSProperties;
-};
-export type DnDCanvasProps = Base & {
-    zoom?: number;
-};
-export declare function DnDCanvas({ zoom, style, ...props }: DnDCanvasProps): import("react").JSX.Element;
-export type DnDItemProps<T extends string | number = string> = Base & {
+import { type PointerEvent as Pointer, type KeyboardEvent as Key } from "react";
+type Id = string | number;
+export type DragEvent<T extends Id = Id> = {
     id: T;
-    rect: Rect;
-    onChange: (rect: Rect) => void;
-    onCommit?: (rect: Rect) => void;
-    selected?: boolean;
-    onSelect?: (id: T) => void;
-    minWidth?: number;
-    minHeight?: number;
+    delta: {
+        x: number;
+        y: number;
+    };
+    overId: string | null;
 };
-export declare function DnDItem<T extends string | number>({ id, rect, onChange, onCommit, selected, onSelect, minWidth, minHeight, children, style, className, }: DnDItemProps<T>): import("react").JSX.Element;
+type Handler<T extends Id> = (event: DragEvent<T>) => void;
+export type DraggableOptions<T extends Id = Id> = {
+    id: T;
+    onDragStart?: Handler<T>;
+    onDragMove?: Handler<T>;
+    onDragEnd?: Handler<T>;
+    onDragCancel?: Handler<T>;
+};
+export declare function useDraggable<T extends Id>(options: DraggableOptions<T>): {
+    listeners: {
+        onPointerDown: (e: Pointer<HTMLElement>) => void;
+        onKeyDown: (e: Key<HTMLElement>) => void;
+        onDragStart: (e: React.DragEvent<HTMLElement>) => void;
+    };
+    attributes: {
+        tabIndex: number;
+        role: string;
+        "aria-pressed": boolean;
+        "aria-roledescription": string;
+    };
+    isDragging: boolean;
+};
+export {};
