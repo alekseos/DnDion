@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Library and Storybook
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.23.4"
+          package-manager-cache: false
+      - run: npm ci
+      - name: Check formatting
+        run: npx --no-install prettier --check src demo stories tests .storybook .github/workflows
+      - name: Install Chromium and system dependencies
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Test drag and drop and the packed library from a clean TypeScript build
+        run: |
+          mv dist "$RUNNER_TEMP/committed-dist"
+          npm test
+      - name: Verify the committed JavaScript and declarations match the build
+        run: diff -ru "$RUNNER_TEMP/committed-dist" dist
+      - run: npm run build-storybook
+      - name: Exercise the built stories in Chromium
+        run: node --test tests/storybook/check.mjs
