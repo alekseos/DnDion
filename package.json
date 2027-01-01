@@ -20,14 +20,18 @@
     "build": "tsc",
     "demo": "vite demo --base /DnDion/",
     "site": "vite build demo --base /DnDion/ --outDir ../docs --emptyOutDir",
+    "storybook": "storybook dev --disable-telemetry --no-version-updates",
+    "build-storybook": "storybook build --disable-telemetry",
     "test": "npm run build && node --test tests/*.mjs"
   },
   "devDependencies": {
+    "@storybook/react-vite": "11.1.2",
     "@types/react": "^18.3.33",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "storybook": "11.1.2",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"
   }

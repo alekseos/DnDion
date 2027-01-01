@@ -62,3 +62,12 @@ Tab to a handle. Space or Enter picks up and drops. Arrows move 10 px, or 40 wit
 Use Node 22.12+ and npm. Run `npm ci`, `npx playwright install chromium --only-shell`, then `npm test`. Tests rebuild the library, exercise desktop and mobile layouts and install a packed copy in a temporary React app. Run `npm run demo` for local development and `npm run site` to refresh the static GitHub Pages files under docs. Run `node tests/install.mjs URL` to check a remote archive.
 
 Pin full commit IDs. During 0.x, minor versions may change the API. Patches preserve it. Review changes, rerun tests and update the pin and lockfile together.
+
+### Storybook
+
+After `npm ci`, run `npm run storybook` and open the URL printed in the terminal.
+Try moving a record, crossing drop zones and cancelling a drag. Hold briefly before
+moving on touch, or use Space, arrows and Escape on a focused record.
+
+Run `npm run build-storybook` to generate `storybook-static/`. Serve its contents
+over HTTP at the root or a subpath ending in `/`, keeping the directory structure.

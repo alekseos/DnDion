@@ -1,0 +1,86 @@
+.crates {
+  min-height: 100vh;
+  padding-bottom: 24px;
+  overflow-x: clip;
+}
+
+.crates nav {
+  border-bottom: 1px solid #deded7;
+  margin-bottom: clamp(24px, 6vw, 64px);
+  touch-action: auto;
+}
+
+.crates article {
+  grid-template-columns: repeat(var(--zones), minmax(0, 1fr));
+}
+
+.crates h2 {
+  touch-action: auto;
+}
+
+.crates .target {
+  padding: 0;
+  display: grid;
+  place-items: center;
+  height: 92px;
+}
+
+.crates .sleeve {
+  position: relative;
+  padding-right: 16px;
+  flex: none;
+}
+
+.crates .sleeve::before {
+  content: "";
+  position: absolute;
+  height: 94%;
+  aspect-ratio: 1;
+  right: 0;
+  top: 3%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(#393936 0 1px, #20211f 2px 3px);
+}
+
+.crates footer code {
+  margin: 0 10px 0 0;
+}
+
+@media (max-width: 1050px) {
+  .crates .record b {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .crates .target {
+    height: 60px;
+  }
+}
+
+@media (max-width: 650px) {
+  .crates article {
+    grid-template-columns: 1fr;
+  }
+
+  .crates .record {
+    display: flex;
+    text-align: left;
+    width: auto;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .crates .slot,
+  .crates .target {
+    width: 100%;
+  }
+
+  .crates .cover {
+    margin: 0;
+  }
+
+  .crates nav {
+    font-size: 19px;
+  }
+}
