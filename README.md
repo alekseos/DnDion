@@ -71,3 +71,27 @@ moving on touch, or use Space, arrows and Escape on a focused record.
 
 Run `npm run build-storybook` to generate `storybook-static/`. Serve its contents
 over HTTP at the root or a subpath ending in `/`, keeping the directory structure.
+
+### Reproduce CI
+
+Use Node.js 22.23.4 and a clean checkout. The demo imports `dist/`, so save the
+committed files before `npm test` rebuilds them. If your Linux machine lacks
+Chromium's system libraries, add `--with-deps` to the Playwright install command.
+
+```sh
+(
+  set -e
+  npm ci
+  npx --no-install prettier --check src demo stories tests .storybook .github/workflows
+  npx --no-install playwright install --only-shell chromium
+  saved=$(mktemp -d)
+  mv dist "$saved/committed-dist"
+  npm test
+  diff -ru "$saved/committed-dist" dist
+  npm run build-storybook
+  node --test tests/storybook/check.mjs
+)
+```
+
+The package test renders and type-checks a consumer of the local tarball. The
+Storybook test opens each of the three examples in Chromium and cancels a drag.
